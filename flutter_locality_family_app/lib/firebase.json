@@ -1,0 +1,28 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "root.child('users').child($uid).exists() || root.child('users').child(auth.uid).child('isAdmin').val() == true",
+        ".write": "auth.uid == $uid || root.child('users').child(auth.uid).child('isAdmin').val() == true"
+      }
+    },
+    "localities": {
+      "$localityId": {
+        ".read": true,
+        ".write": "root.child('users').child(auth.uid).child('isAdmin').val() == true || root.child('users').child(auth.uid).child('assignedLocality').val() == $localityId"
+      }
+    },
+    "familyMembers": {
+      "$memberId": {
+        ".read": true,
+        ".write": "root.child('users').child(auth.uid).child('isAdmin').val() == true || root.child('familyMembers').child($memberId).child('editorId').val() == auth.uid"
+      }
+    },
+    "transferRequests": {
+      "$requestId": {
+        ".read": true,
+        ".write": "root.child('users').child(auth.uid).child('isAdmin').val() == true || root.child('transferRequests').child($requestId).child('initiatorEditorId').val() == auth.uid"
+      }
+    }
+  }
+}
